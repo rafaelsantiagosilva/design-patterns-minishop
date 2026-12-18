@@ -58,7 +58,7 @@ Order order = checkout.placeOrder(cart, PaymentType.PIX, ShippingType.EXPRESS);
 > 💡 **Regra extra:** se o subtotal passar do valor `freeShippingThreshold` (lido do `StoreConfig`), o frete ECONOMY é grátis.
 
 ### ⚙️ Singleton `StoreConfig`
-- [ ] Lê um arquivo `config.properties` (nome da loja, `freeShippingThreshold`, `maxItemsPerOrder`)
+- [ ] Lê um arquivo `src/test/resources/testconfig.properties` (nome da loja, `freeShippingThreshold`, `maxItemsPerOrder`)
 - [ ] Acesso via `StoreConfig.getInstance()`
 
 ### 🗄️ Singleton `OrderRepository`
@@ -166,7 +166,7 @@ package com.minishop.config;
 
 public final class StoreConfig {
 
-    private StoreConfig() { /* carrega o config.properties aqui */ }
+    private StoreConfig() { /* carrega o testconfig.properties aqui */ }
 
     private static class Holder {
         private static final StoreConfig INSTANCE = new StoreConfig();
