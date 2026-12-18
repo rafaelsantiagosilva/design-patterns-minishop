@@ -8,14 +8,14 @@ import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 
 /**
- * Representa a configuração de informações sobre a loja.
+ * Represents the configuration of information about the store.
  *
  * <p>
- * As informações são lidas de um arquivo <code>config.properties</code>, na raíz do projeto.
+ * The information is read from a <code>config.properties</code> file at the project root.
  * </p>
  *
  * <p>
- * Essa classe usa o padrão <strong>Singleton</strong>
+ * This class uses the <strong>Singleton</strong> pattern
  * </p>
  *
  * @author rafaelsantiagosilva
@@ -40,8 +40,8 @@ public class StoreConfig {
     }
 
     /**
-     * @param resource Caminho para o arquivo
-     *                 {@return uma instância de StoreConfig }
+     * @param resource Path to the file
+     *                 {@return a StoreConfig instance}
      */
     static StoreConfig fromResource(String resource) {
         try (InputStream in = StoreConfig.class.getResourceAsStream(resource)) {
@@ -53,8 +53,8 @@ public class StoreConfig {
     }
 
     /**
-     * @param in Stream de leitura -- do arquivo config.properties
-     *           {@return uma instância de StoreConfig }
+     * @param in Input stream -- from the config.properties file
+     *           {@return a StoreConfig instance}
      */
     static StoreConfig fromStream(InputStream in) {
         try {
