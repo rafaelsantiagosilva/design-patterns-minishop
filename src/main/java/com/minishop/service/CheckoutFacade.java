@@ -1,6 +1,10 @@
 package com.minishop.service;
 
 import com.minishop.config.StoreConfig;
+import com.minishop.model.Cart;
+import com.minishop.model.Order;
+import com.minishop.model.PaymentType;
+import com.minishop.model.ShippingType;
 import com.minishop.repository.OrderRepository;
 
 public class CheckoutFacade {
@@ -11,7 +15,7 @@ public class CheckoutFacade {
 
     public CheckoutFacade(InventoryService inventory) {
         this.inventory = inventory;
-        this.printer = new ReceiptPrinter();
+        this.printer = new ReceiptPrinter(System.out);
     }
 
 
@@ -20,5 +24,13 @@ public class CheckoutFacade {
         this.repository = repository;
         this.inventory = inventory;
         this.printer = printer;
+    }
+
+    public Order placeOrder(Cart cart, PaymentType paymentType, ShippingType shippingType) {
+       return null;
+    }
+
+    public Order placeOrder(Cart cart, PaymentType paymentType, ShippingType shippingType, int installments) {
+        return null;
     }
 }

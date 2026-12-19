@@ -11,6 +11,6 @@ public record CartItem(
     }
 
     public CartItem plus(CartItem item) {
-        return new CartItem(item.product, item.quantity + 1);
+        return new CartItem(item.product, item.quantity + this.quantity);
     }
 }
