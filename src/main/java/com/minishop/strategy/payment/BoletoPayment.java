@@ -6,7 +6,7 @@ import java.math.BigDecimal;
  * Payment strategy for Boleto payments, which adds a fixed fee of {@code 0.05} to the subtotal.
  */
 public class BoletoPayment implements PaymentStrategy {
-    private static final BigDecimal FIXED_RATE = new BigDecimal("0.05");
+    private static final BigDecimal FIXED_RATE = new BigDecimal("3.50");
 
     /**
      * {@inheritDoc}

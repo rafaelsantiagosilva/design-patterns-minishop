@@ -22,7 +22,7 @@ public class BoletoPaymentTest {
 
             BigDecimal total = payment.calculateTotal(new BigDecimal("100.00"));
 
-            assertThat(total).isEqualByComparingTo("100.05");
+            assertThat(total).isEqualByComparingTo("103.50");
         }
 
         @Test
@@ -32,7 +32,7 @@ public class BoletoPaymentTest {
 
             BigDecimal total = payment.calculateTotal(BigDecimal.ZERO);
 
-            assertThat(total).isEqualByComparingTo("0.05");
+            assertThat(total).isEqualByComparingTo("3.50");
         }
     }
 
