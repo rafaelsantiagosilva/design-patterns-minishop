@@ -31,7 +31,7 @@ public class StoreConfig {
         this.props = props;
     }
 
-    public static class Holder {
+    private static class Holder {
         public static final StoreConfig INSTANCE = fromResource(DEFAULT_RESOURCE);
     }
 
