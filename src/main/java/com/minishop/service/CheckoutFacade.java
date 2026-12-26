@@ -89,37 +89,23 @@ public class CheckoutFacade {
     public Order placeOrder(Cart cart, PaymentType paymentType, ShippingType shippingType, int installments) {
         this.validateCart(cart);
 
-        this.inventory.reserve(cart);
+        PaymentStrategy paymentStrategy = this.paymentFor(paymentType, installments);
+        ShippingStrategy shippingStrategy = this.shippingFor(shippingType);
 
         BigDecimal subtotal = cart.subtotal();
+        BigDecimal paymentAdjustment = paymentStrategy.calculateTotal(subtotal).subtract(subtotal);
+        BigDecimal shippingCost = shippingStrategy.calculate(cart.totalQuantity(), subtotal);
+        BigDecimal total = subtotal.add(paymentAdjustment).add(shippingCost);
 
-        PaymentStrategy paymentStrategy = this.paymentFor(paymentType, installments);
-        BigDecimal paymentAdjustment = subtotal.subtract(
-                paymentStrategy.calculateTotal(subtotal)
-        );
+        this.inventory.reserve(cart);
 
-        ShippingStrategy shippingStrategy = this.shippingFor(shippingType);
-        BigDecimal shippingCost = shippingStrategy.calculate(
-                cart.totalQuantity(),
-                subtotal.add(paymentAdjustment)
-        );
+        Order orderToSave = new Order(
+                "", LocalDateTime.now(), cart.getItems(),
+                paymentType, installments, shippingType,
+                subtotal, paymentAdjustment, shippingCost, total);
 
-        final Order orderToSave = new Order(
-                "",
-                LocalDateTime.now(),
-                cart.getItems(),
-                paymentType,
-                installments,
-                shippingType,
-                subtotal,
-                paymentAdjustment,
-                shippingCost,
-                subtotal.add(paymentAdjustment).add(shippingCost)
-        );
-
-        final Order savedOrder = this.repository.save(orderToSave);
+        Order savedOrder = this.repository.save(orderToSave);
         this.printer.print(savedOrder);
-
         return savedOrder;
     }
 
@@ -127,7 +113,7 @@ public class CheckoutFacade {
         if (cart.isEmpty()) throw new EmptyCartException();
 
         int maxQuantity = Integer.parseInt(this.config.get("order.max-items"));
-        if (cart.totalQuantity() >= maxQuantity)
+        if (cart.totalQuantity() > maxQuantity)
             throw new InvalidOrderException("[ERRO] O carrinho excedeu o limite de " + maxQuantity + " itens!");
     }
 
