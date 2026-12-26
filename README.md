@@ -261,12 +261,3 @@ Verifique também:
 - [ ] `data/orders.csv` contém os pedidos bem-sucedidos
 
 ---
-
-## 🚀 9. Bônus (só se sobrar tempo)
-
-- ⭐ Adicionar um **cupom de desconto** como uma nova Strategy (`DiscountStrategy`)
-- ⭐ Fazer o `OrderRepository` **recarregar** os pedidos do CSV ao iniciar
-- ⭐ Tornar o Singleton **thread-safe** e testar com 2 threads
-- ⭐ Um teste simples com JUnit 5 para uma Strategy
-
----
